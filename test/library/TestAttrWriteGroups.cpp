@@ -105,8 +105,11 @@ TEST(AttrWriteGroups, AGroupedConstructionAllocatesFewerCells) {
         }
     }
     std::fflush(stdout);
-    // Four of the five publications are spared, about ten cells each.
-    EXPECT_LT(cells[1], cells[0] - 20.0)
+    // Four of the five publications are spared.  What each one costs depends on
+    // protoCore's shard count, because it copies a path inside a shard: about
+    // seven cells with the 256 shards of 3.7.1, about two with the 16,384 of
+    // 3.7.2.  Require one cell each, which holds for any count.
+    EXPECT_LT(cells[1], cells[0] - 4.0)
         << "per write " << cells[0] << " cells, grouped " << cells[1];
 }
 
