@@ -37,6 +37,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instance attribute stores and bound-method calls: +1.6 % instructions, +2.9 % cycles
   (`perf stat -r 3`, median of 7 interleaved rounds).
 
+### Tests
+
+- `AttrWriteGroups.AGroupedConstructionAllocatesFewerCells` no longer assumes
+  protoCore's old shard count. protoCore 3.7.2 makes single attribute writes
+  cheaper (49.3 to 21.6 cells for a construction with five attributes), so a
+  group spares fewer cells than the fixed 20 the test required. protoPython
+  itself needs no change and no rebuild to run on 3.7.2.
+
 ## [1.2.1] - 2026-10-31
 
 **Built and tested against protoCore 3.5.0** (SOVERSION 5, unchanged from 3.4.0); the declared minimum for a build from source stays **protoCore 3.4.0**, which the Windows floor job still builds. The `.deb` is built against the 3.5.0 package, so it depends on `protocore (>= 3.5.0)` through protoCore's shlibs file, besides the declared `protocore (>= 3.4.0), protocore (<< 4.0.0), libpcre2-8-0 (>= 10.34)`. CI pins protoCore tag `v3.5.0` on Linux, macOS and the first Windows job.
